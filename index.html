@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05070f" />
+  <title>Counting Down to 2027 · New Year's Eve Celebration</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div id="lanternLayer" class="lantern-layer" aria-hidden="true"></div>
+  <div class="nebula nebula-gold" aria-hidden="true"></div>
+  <div class="nebula nebula-indigo" aria-hidden="true"></div>
+  <div class="nebula nebula-rose" aria-hidden="true"></div>
+
+  <!-- Festive draped SVG fairy-light garland -->
+  <div class="garland-wrap" aria-hidden="true">
+    <svg class="garland-svg" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bulbGold" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffdf0" />
+          <stop offset="45%" stop-color="#fde39b" />
+          <stop offset="100%" stop-color="#d49a3a" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="bulbAmber" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff5d6" />
+          <stop offset="45%" stop-color="#f7b96b" />
+          <stop offset="100%" stop-color="#c9742a" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="bulbIvory" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="50%" stop-color="#fff3cf" />
+          <stop offset="100%" stop-color="#f5d080" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Scalloped golden wire -->
+      <path d="M-20,16 Q180,92 360,26 Q540,98 720,24 Q900,98 1080,26 Q1260,92 1460,16"
+            stroke="rgba(245, 208, 128, 0.5)" stroke-width="1.6" fill="none" />
+      <path d="M-20,30 Q180,108 360,38 Q540,114 720,36 Q900,114 1080,38 Q1260,108 1460,30"
+            stroke="rgba(245, 208, 128, 0.25)" stroke-width="1" stroke-dasharray="3 4" fill="none" />
+
+      <!-- Glowing fairy lights along primary wire -->
+      <g class="bulb-group">
+        <circle class="bulb b1" cx="72" cy="48" r="17" fill="url(#bulbGold)" />
+        <circle class="bulb-core" cx="72" cy="48" r="3.4" fill="#fffbe8" />
+
+        <circle class="bulb b2" cx="152" cy="63" r="19" fill="url(#bulbAmber)" />
+        <circle class="bulb-core" cx="152" cy="63" r="3.7" fill="#fff6d9" />
+
+        <circle class="bulb b3" cx="234" cy="58" r="17" fill="url(#bulbIvory)" />
+        <circle class="bulb-core" cx="234" cy="58" r="3.4" fill="#ffffff" />
+
+        <circle class="bulb b4" cx="312" cy="40" r="16" fill="url(#bulbGold)" />
+        <circle class="bulb-core" cx="312" cy="40" r="3.2" fill="#fffbe8" />
+
+        <circle class="bulb b2" cx="360" cy="26" r="20" fill="url(#bulbIvory)" />
+        <circle class="bulb-core" cx="360" cy="26" r="3.8" fill="#ffffff" />
+
+        <circle class="bulb b5" cx="436" cy="54" r="18" fill="url(#bulbAmber)" />
+        <circle class="bulb-core" cx="436" cy="54" r="3.5" fill="#fff6d9" />
+
+        <circle class="bulb b1" cx="520" cy="67" r="20" fill="url(#bulbGold)" />
+        <circle class="bulb-core" cx="520" cy="67" r="3.9" fill="#fffbe8" />
+
+        <circle class="bulb b3" cx="604" cy="58" r="17" fill="url(#bulbIvory)" />
+        <circle class="bulb-core" cx="604" cy="58" r="3.4" fill="#ffffff" />
+
+        <circle class="bulb b4" cx="678" cy="36" r="16" fill="url(#bulbAmber)" />
+        <circle class="bulb-core" cx="678" cy="36" r="3.2" fill="#fff6d9" />
+
+        <circle class="bulb b1" cx="720" cy="24" r="21" fill="url(#bulbGold)" />
+        <circle class="bulb-core" cx="720" cy="24" r="4" fill="#ffffff" />
+
+        <circle class="bulb b5" cx="792" cy="48" r="17" fill="url(#bulbIvory)" />
+        <circle class="bulb-core" cx="792" cy="48" r="3.4" fill="#ffffff" />
+
+        <circle class="bulb b2" cx="876" cy="67" r="20" fill="url(#bulbAmber)" />
+        <circle class="bulb-core" cx="876" cy="67" r="3.8" fill="#fff6d9" />
+
+        <circle class="bulb b3" cx="964" cy="60" r="18" fill="url(#bulbGold)" />
+        <circle class="bulb-core" cx="964" cy="60" r="3.5" fill="#fffbe8" />
+
+        <circle class="bulb b4" cx="1042" cy="38" r="16" fill="url(#bulbIvory)" />
+        <circle class="bulb-core" cx="1042" cy="38" r="3.2" fill="#ffffff" />
+
+        <circle class="bulb b2" cx="1080" cy="26" r="20" fill="url(#bulbGold)" />
+        <circle class="bulb-core" cx="1080" cy="26" r="3.8" fill="#fffbe8" />
+
+        <circle class="bulb b5" cx="1156" cy="54" r="18" fill="url(#bulbAmber)" />
+        <circle class="bulb-core" cx="1156" cy="54" r="3.5" fill="#fff6d9" />
+
+        <circle class="bulb b1" cx="1244" cy="64" r="19" fill="url(#bulbIvory)" />
+        <circle class="bulb-core" cx="1244" cy="64" r="3.7" fill="#ffffff" />
+
+        <circle class="bulb b3" cx="1328" cy="52" r="17" fill="url(#bulbGold)" />
+        <circle class="bulb-core" cx="1328" cy="52" r="3.4" fill="#fffbe8" />
+
+        <circle class="bulb b4" cx="1398" cy="34" r="16" fill="url(#bulbAmber)" />
+        <circle class="bulb-core" cx="1398" cy="34" r="3.2" fill="#fff6d9" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Countdown View (shown until 1 Jan 2027, 12:00 AM IST) -->
+  <main class="vault-shell" id="countdownView">
+    <section class="vault-card" id="vaultCard" aria-live="polite">
+      <span class="corner-flourish corner-tl" aria-hidden="true"></span>
+      <span class="corner-flourish corner-tr" aria-hidden="true"></span>
+      <span class="corner-flourish corner-bl" aria-hidden="true"></span>
+      <span class="corner-flourish corner-br" aria-hidden="true"></span>
+
+      <div class="seal-ring" aria-hidden="true">
+        <svg class="crest-icon" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="crestGold" x1="12" y1="10" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff4d1" />
+              <stop offset="50%" stop-color="#f5d080" />
+              <stop offset="100%" stop-color="#c89238" />
+            </linearGradient>
+          </defs>
+          <circle cx="36" cy="36" r="33" stroke="url(#crestGold)" stroke-width="1.2" stroke-opacity="0.45" />
+          <circle cx="36" cy="36" r="27" stroke="url(#crestGold)" stroke-width="0.9" stroke-dasharray="2 4" stroke-opacity="0.65" />
+          <path d="M36 16L39.6 32.4L56 36L39.6 39.6L36 56L32.4 39.6L16 36L32.4 32.4L36 16Z" fill="url(#crestGold)" fill-opacity="0.92" />
+          <circle cx="51" cy="21" r="2.1" fill="#fff4d1" />
+          <circle cx="21" cy="51" r="1.8" fill="#f5d080" />
+        </svg>
+      </div>
+
+      <p class="eyebrow">NEW YEAR'S EVE INVITATION · IST (UTC+05:30)</p>
+      <h1 class="title">Counting Down to 2027</h1>
+      <p class="subtitle">
+        Welcome! You’re right on time for something special. Stay here as the final hours tick away — at the exact stroke of 12:00 AM IST on 1 January 2027, this page will open automatically to reveal your celebration &amp; surprise.
+      </p>
+
+      <div class="countdown-grid" id="countdownGrid" role="timer" aria-label="Countdown to 1 January 2027 12:00 AM IST">
+        <div class="time-tile">
+          <span class="time-value" id="days">--</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-tile">
+          <span class="time-value" id="hours">--</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-tile">
+          <span class="time-value" id="minutes">--</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-tile">
+          <span class="time-value" id="seconds">--</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="Final stretch to midnight">
+        <div class="progress-labels">
+          <span>Final 48-hour stretch</span>
+          <span id="progressPercent">--%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="countdown-actions">
+        <button type="button" class="btn btn-sparkle" id="sparkleBtn">
+          Send a Sparkle ✨
+        </button>
+      </div>
+
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Syncing with live server time…</span>
+      </div>
+
+      <p class="server-time" id="serverTimeDisplay">Checking server clock (IST)…</p>
+    </section>
+  </main>
+
+  <!-- Brief Midnight Reveal Overlay -->
+  <div class="reveal-overlay" id="revealOverlay" hidden aria-live="assertive">
+    <div class="reveal-inner">
+      <p class="reveal-eyebrow">1 JANUARY 2027 · 12:00 AM IST</p>
+      <h2 class="reveal-title">Welcome to 2027 ✨</h2>
+    </div>
+  </div>
+
+  <!-- Unlocked Celebration Mount (stays empty until midnight is verified) -->
+  <div id="celebrationMount" hidden></div>
+
+  <template id="celebrationTemplate">
+    <main class="page celebration-page">
+      <header class="hero">
+        <div class="unlock-badge">UNLOCKED · 1 JANUARY 2027 · 12:00 AM IST</div>
+        <div class="year-display" aria-hidden="true">2027</div>
+        <h1 class="hero-title">Happy New Year 2027!</h1>
+        <p class="hero-subtitle">
+          The vault is open and a brand-new chapter has begun. Here’s to bold beginnings, warm moments, and everything waiting ahead.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-gold" id="launchFireworksBtn">
+            Launch Fireworks
+          </button>
+        </div>
+        <p class="sky-hint">Tip: click anywhere in the night sky to launch a burst</p>
+      </header>
+
+      <section class="card envelope-section" aria-labelledby="surpriseHeading">
+        <h2 id="surpriseHeading" class="section-title">A Sealed Midnight Note</h2>
+        <p class="section-subtitle">Tap the golden wax seal to unfold your New Year surprise.</p>
+
+        <div class="envelope-stage">
+          <div class="envelope" id="envelope">
+            <div class="envelope-back" aria-hidden="true"></div>
+
+            <article class="letter" id="surpriseLetter" aria-hidden="true">
+              <!-- === CUSTOMIZE YOUR SURPRISE MESSAGE BELOW === -->
+              <p class="letter-eyebrow">1 January 2027 · Midnight Edition</p>
+              <h3 class="letter-greeting">Dear Friend,</h3>
+              <p class="letter-body">
+                If you are reading this, the clock has finally crossed midnight and 2027 is officially here.
+                Take a quiet breath and be proud of everything you carried, built, learned, and overcame to arrive at this moment.
+              </p>
+              <p class="letter-body">
+                May this new year bring you clear skies, unhurried mornings, fearless creativity,
+                unexpected laughter, and the kind of peace that makes every ordinary day feel worth celebrating.
+              </p>
+              <p class="letter-body">
+                Swap this message anytime in <code>index.html</code> on GitHub with your own note, memories,
+                gift reveal, or secret link — it stays tucked away behind the countdown until midnight.
+              </p>
+              <p class="letter-signature">With warmth &amp; excitement for 2027,<br /><span>Your Vault Keeper ✨</span></p>
+              <!-- === END CUSTOMIZABLE SURPRISE MESSAGE === -->
+            </article>
+
+            <div class="envelope-pocket" aria-hidden="true"></div>
+            <div class="envelope-flap" aria-hidden="true"></div>
+
+            <button
+              type="button"
+              class="wax-seal-btn"
+              id="envelopeToggle"
+              aria-expanded="false"
+              aria-controls="surpriseLetter"
+            >
+              <span class="wax-monogram" aria-hidden="true">27</span>
+              <span class="sr-only">Open Your 2027 Surprise</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-outline envelope-cta"
+            id="envelopeCtaBtn"
+            aria-expanded="false"
+            aria-controls="surpriseLetter"
+          >
+            Open Your 2027 Surprise
+          </button>
+        </div>
+      </section>
+
+      <section class="card wish-section" aria-labelledby="wishHeading">
+        <h2 id="wishHeading" class="section-title">Release a 2027 Wish</h2>
+        <p class="section-subtitle">
+          Write one hope or promise for the year ahead and send it glowing into the night sky.
+          Wishes stay saved privately in this browser.
+        </p>
+
+        <form class="wish-form" id="wishForm" autocomplete="off">
+          <label for="wishInput" class="sr-only">Your wish for 2027</label>
+          <input
+            id="wishInput"
+            class="wish-input"
+            type="text"
+            maxlength="120"
+            placeholder="Write a wish for 2027…"
+            required
+          />
+          <button type="submit" class="btn btn-gold">Release Wish</button>
+        </form>
+
+        <div class="wish-list-wrap">
+          <div class="wish-list-header">
+            <span class="wish-count" id="wishCount">No wishes released yet</span>
+            <button type="button" class="wish-clear" id="clearWishesBtn" hidden>Clear list</button>
+          </div>
+          <ul class="wish-list" id="wishList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>New Year 2027 Celebration · Opened automatically at 1 January 2027, 12:00 AM IST.</p>
+    </footer>
+  </template>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
