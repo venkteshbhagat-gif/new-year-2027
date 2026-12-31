@@ -2,299 +2,312 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#05070f" />
-  <title>Counting Down to 2027 · New Year's Eve Celebration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf4e8" />
+  <meta name="description" content="counting down to our 2027... opens at 12:00 am ist ♡" />
+  <meta property="og:title" content="counting down to our 2027... ♡" />
+  <meta property="og:description" content="p.s. don't peek before twelve — opens automatically at 12:00 am ist" />
+  <title>counting down to our 2027... ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,600&family=Homemade+Apple&family=Reenie+Beanie&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
-  <canvas id="skyCanvas" aria-hidden="true"></canvas>
-  <div id="lanternLayer" class="lantern-layer" aria-hidden="true"></div>
-  <div class="nebula nebula-gold" aria-hidden="true"></div>
-  <div class="nebula nebula-indigo" aria-hidden="true"></div>
-  <div class="nebula nebula-rose" aria-hidden="true"></div>
+<body data-view="countdown">
+  <!-- Cold-press cotton paper texture -->
+  <div class="paper-tooth" aria-hidden="true"></div>
 
-  <!-- Festive draped SVG fairy-light garland -->
-  <div class="garland-wrap" aria-hidden="true">
-    <svg class="garland-svg" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="bulbGold" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fffdf0" />
-          <stop offset="45%" stop-color="#fde39b" />
-          <stop offset="100%" stop-color="#d49a3a" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="bulbAmber" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff5d6" />
-          <stop offset="45%" stop-color="#f7b96b" />
-          <stop offset="100%" stop-color="#c9742a" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="bulbIvory" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="50%" stop-color="#fff3cf" />
-          <stop offset="100%" stop-color="#f5d080" stop-opacity="0" />
-        </radialGradient>
-      </defs>
+  <!-- Interactive watercolor splatter & hand-drawn ink star canvas -->
+  <canvas id="paintCanvas" aria-hidden="true"></canvas>
 
-      <!-- Scalloped golden wire -->
-      <path d="M-20,16 Q180,92 360,26 Q540,98 720,24 Q900,98 1080,26 Q1260,92 1460,16"
-            stroke="rgba(245, 208, 128, 0.5)" stroke-width="1.6" fill="none" />
-      <path d="M-20,30 Q180,108 360,38 Q540,114 720,36 Q900,114 1080,38 Q1260,108 1460,30"
-            stroke="rgba(245, 208, 128, 0.25)" stroke-width="1" stroke-dasharray="3 4" fill="none" />
+  <!-- ==================== VIEW 1: COUNTDOWN SCRAPBOOK PAGE ==================== -->
+  <main class="journal-page countdown-page" id="countdownView">
+    <!-- Top & corner hand-painted watercolor botanical & crescent garland -->
+    <div class="art-frame-wrap" aria-hidden="true">
+      <img class="watercolor-art art-frame" src="./assets/watercolor-frame.png" alt="" />
+    </div>
 
-      <!-- Glowing fairy lights along primary wire -->
-      <g class="bulb-group">
-        <circle class="bulb b1" cx="72" cy="48" r="17" fill="url(#bulbGold)" />
-        <circle class="bulb-core" cx="72" cy="48" r="3.4" fill="#fffbe8" />
-
-        <circle class="bulb b2" cx="152" cy="63" r="19" fill="url(#bulbAmber)" />
-        <circle class="bulb-core" cx="152" cy="63" r="3.7" fill="#fff6d9" />
-
-        <circle class="bulb b3" cx="234" cy="58" r="17" fill="url(#bulbIvory)" />
-        <circle class="bulb-core" cx="234" cy="58" r="3.4" fill="#ffffff" />
-
-        <circle class="bulb b4" cx="312" cy="40" r="16" fill="url(#bulbGold)" />
-        <circle class="bulb-core" cx="312" cy="40" r="3.2" fill="#fffbe8" />
-
-        <circle class="bulb b2" cx="360" cy="26" r="20" fill="url(#bulbIvory)" />
-        <circle class="bulb-core" cx="360" cy="26" r="3.8" fill="#ffffff" />
-
-        <circle class="bulb b5" cx="436" cy="54" r="18" fill="url(#bulbAmber)" />
-        <circle class="bulb-core" cx="436" cy="54" r="3.5" fill="#fff6d9" />
-
-        <circle class="bulb b1" cx="520" cy="67" r="20" fill="url(#bulbGold)" />
-        <circle class="bulb-core" cx="520" cy="67" r="3.9" fill="#fffbe8" />
-
-        <circle class="bulb b3" cx="604" cy="58" r="17" fill="url(#bulbIvory)" />
-        <circle class="bulb-core" cx="604" cy="58" r="3.4" fill="#ffffff" />
-
-        <circle class="bulb b4" cx="678" cy="36" r="16" fill="url(#bulbAmber)" />
-        <circle class="bulb-core" cx="678" cy="36" r="3.2" fill="#fff6d9" />
-
-        <circle class="bulb b1" cx="720" cy="24" r="21" fill="url(#bulbGold)" />
-        <circle class="bulb-core" cx="720" cy="24" r="4" fill="#ffffff" />
-
-        <circle class="bulb b5" cx="792" cy="48" r="17" fill="url(#bulbIvory)" />
-        <circle class="bulb-core" cx="792" cy="48" r="3.4" fill="#ffffff" />
-
-        <circle class="bulb b2" cx="876" cy="67" r="20" fill="url(#bulbAmber)" />
-        <circle class="bulb-core" cx="876" cy="67" r="3.8" fill="#fff6d9" />
-
-        <circle class="bulb b3" cx="964" cy="60" r="18" fill="url(#bulbGold)" />
-        <circle class="bulb-core" cx="964" cy="60" r="3.5" fill="#fffbe8" />
-
-        <circle class="bulb b4" cx="1042" cy="38" r="16" fill="url(#bulbIvory)" />
-        <circle class="bulb-core" cx="1042" cy="38" r="3.2" fill="#ffffff" />
-
-        <circle class="bulb b2" cx="1080" cy="26" r="20" fill="url(#bulbGold)" />
-        <circle class="bulb-core" cx="1080" cy="26" r="3.8" fill="#fffbe8" />
-
-        <circle class="bulb b5" cx="1156" cy="54" r="18" fill="url(#bulbAmber)" />
-        <circle class="bulb-core" cx="1156" cy="54" r="3.5" fill="#fff6d9" />
-
-        <circle class="bulb b1" cx="1244" cy="64" r="19" fill="url(#bulbIvory)" />
-        <circle class="bulb-core" cx="1244" cy="64" r="3.7" fill="#ffffff" />
-
-        <circle class="bulb b3" cx="1328" cy="52" r="17" fill="url(#bulbGold)" />
-        <circle class="bulb-core" cx="1328" cy="52" r="3.4" fill="#fffbe8" />
-
-        <circle class="bulb b4" cx="1398" cy="34" r="16" fill="url(#bulbAmber)" />
-        <circle class="bulb-core" cx="1398" cy="34" r="3.2" fill="#fff6d9" />
-      </g>
-    </svg>
-  </div>
-
-  <!-- Countdown View (shown until 1 Jan 2027, 12:00 AM IST) -->
-  <main class="vault-shell" id="countdownView">
-    <section class="vault-card" id="vaultCard" aria-live="polite">
-      <span class="corner-flourish corner-tl" aria-hidden="true"></span>
-      <span class="corner-flourish corner-tr" aria-hidden="true"></span>
-      <span class="corner-flourish corner-bl" aria-hidden="true"></span>
-      <span class="corner-flourish corner-br" aria-hidden="true"></span>
-
-      <div class="seal-ring" aria-hidden="true">
-        <svg class="crest-icon" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="crestGold" x1="12" y1="10" x2="60" y2="62" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fff4d1" />
-              <stop offset="50%" stop-color="#f5d080" />
-              <stop offset="100%" stop-color="#c89238" />
-            </linearGradient>
-          </defs>
-          <circle cx="36" cy="36" r="33" stroke="url(#crestGold)" stroke-width="1.2" stroke-opacity="0.45" />
-          <circle cx="36" cy="36" r="27" stroke="url(#crestGold)" stroke-width="0.9" stroke-dasharray="2 4" stroke-opacity="0.65" />
-          <path d="M36 16L39.6 32.4L56 36L39.6 39.6L36 56L32.4 39.6L16 36L32.4 32.4L36 16Z" fill="url(#crestGold)" fill-opacity="0.92" />
-          <circle cx="51" cy="21" r="2.1" fill="#fff4d1" />
-          <circle cx="21" cy="51" r="1.8" fill="#f5d080" />
+    <div class="sheet-stage">
+      <!-- Delicate pencil margin doodle outside top-left -->
+      <div class="margin-doodle doodle-left" aria-hidden="true">
+        <span>for my favorite person</span>
+        <svg viewBox="0 0 80 28" fill="none">
+          <path d="M4,18 C22,6 44,24 72,10" stroke="#7d645b" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M64,7 L74,9 L68,18" stroke="#7d645b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
 
-      <p class="eyebrow">NEW YEAR'S EVE INVITATION · IST (UTC+05:30)</p>
-      <h1 class="title">Counting Down to 2027</h1>
-      <p class="subtitle">
-        Welcome! You’re right on time for something special. Stay here as the final hours tick away — at the exact stroke of 12:00 AM IST on 1 January 2027, this page will open automatically to reveal your celebration &amp; surprise.
-      </p>
+      <!-- Handmade deckled cream stationery sheet taped with washi tape -->
+      <article class="stationery-sheet" aria-live="polite">
+        <span class="washi-tape washi-tl washi-blush-stripe" aria-hidden="true"></span>
+        <span class="washi-tape washi-tr washi-sage-dot" aria-hidden="true"></span>
 
-      <div class="countdown-grid" id="countdownGrid" role="timer" aria-label="Countdown to 1 January 2027 12:00 AM IST">
-        <div class="time-tile">
-          <span class="time-value" id="days">--</span>
-          <span class="time-label">Days</span>
+        <!-- Vintage perforated postage stamp -->
+        <div class="postage-stamp" aria-label="1 January 2027 12:00 AM IST">
+          <span class="stamp-top">IST · 2027</span>
+          <span class="stamp-mid">12:00</span>
+          <span class="stamp-bot">AM · JAN 1</span>
         </div>
-        <div class="time-tile">
-          <span class="time-value" id="hours">--</span>
-          <span class="time-label">Hours</span>
-        </div>
-        <div class="time-tile">
-          <span class="time-value" id="minutes">--</span>
-          <span class="time-label">Minutes</span>
-        </div>
-        <div class="time-tile">
-          <span class="time-value" id="seconds">--</span>
-          <span class="time-label">Seconds</span>
-        </div>
-      </div>
 
-      <div class="progress-wrap" aria-label="Final stretch to midnight">
-        <div class="progress-labels">
-          <span>Final 48-hour stretch</span>
-          <span id="progressPercent">--%</span>
+        <p class="pencil-date">dec 31, 2026 &nbsp;·&nbsp; p.s. don't peek before twelve ♡</p>
+
+        <h1 class="hand-title">counting down to our 2027...</h1>
+
+        <!-- Hand-drawn wobbly ink underline -->
+        <svg class="ink-underline" viewBox="0 0 380 18" fill="none" aria-hidden="true">
+          <path d="M8,11 C72,4 148,15 228,8 C286,4 334,12 372,7" stroke="#b56778" stroke-width="2.1" stroke-linecap="round" opacity="0.72" />
+          <path d="M48,15 C118,10 198,17 298,12" stroke="#c9954d" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+        </svg>
+
+        <p class="hand-note">
+          okay Jiggy, patience — I know you’re already trying to figure out what’s behind
+          this timer. hang tight for just a few more hours, because the second the clock
+          hits 12, you get to open the little New Year’s surprise I’ve been hiding from you
+          — and no, it’s not another reel ♡
+        </p>
+
+        <!-- Hand-sketched watercolor wash countdown (NO boxes!) -->
+        <div class="sketch-countdown" role="timer" aria-label="Countdown to 1 January 2027 12:00 AM IST">
+          <div class="wash-unit wash-rose">
+            <svg class="sketch-ring" viewBox="0 0 118 118" fill="none" aria-hidden="true">
+              <path d="M59,10 C87,8 109,28 108,58 C107,89 85,109 56,108 C27,107 9,86 11,56 C13,27 33,12 59,10 Z"
+                    stroke="#8f4f5f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1 0" opacity="0.62" />
+              <path d="M62,14 C89,14 104,35 103,60 C102,84 82,104 59,104" stroke="#8f4f5f" stroke-width="0.9" stroke-linecap="round" opacity="0.32" />
+            </svg>
+            <span class="sketch-num" id="days">--</span>
+            <span class="sketch-lbl">days</span>
+          </div>
+
+          <div class="wash-unit wash-peach">
+            <svg class="sketch-ring" viewBox="0 0 118 118" fill="none" aria-hidden="true">
+              <path d="M55,11 C84,7 109,30 107,61 C105,89 82,110 54,107 C25,104 9,82 12,53 C15,27 30,14 55,11 Z"
+                    stroke="#b36c3e" stroke-width="1.5" stroke-linecap="round" opacity="0.62" />
+              <path d="M22,38 C16,58 20,86 42,100" stroke="#b36c3e" stroke-width="0.9" stroke-linecap="round" opacity="0.3" />
+            </svg>
+            <span class="sketch-num" id="hours">--</span>
+            <span class="sketch-lbl">hours</span>
+          </div>
+
+          <div class="wash-unit wash-sky">
+            <svg class="sketch-ring" viewBox="0 0 118 118" fill="none" aria-hidden="true">
+              <path d="M61,10 C89,11 108,33 107,60 C106,88 84,108 57,108 C29,108 10,85 11,57 C12,30 34,9 61,10 Z"
+                    stroke="#50688c" stroke-width="1.5" stroke-linecap="round" opacity="0.62" />
+              <path d="M58,15 C84,16 101,34 102,58" stroke="#50688c" stroke-width="0.9" stroke-linecap="round" opacity="0.3" />
+            </svg>
+            <span class="sketch-num" id="minutes">--</span>
+            <span class="sketch-lbl">mins</span>
+          </div>
+
+          <div class="wash-unit wash-sage">
+            <svg class="sketch-ring" viewBox="0 0 118 118" fill="none" aria-hidden="true">
+              <path d="M57,12 C86,9 110,29 107,59 C104,89 81,109 53,107 C26,105 9,84 12,55 C15,28 31,15 57,12 Z"
+                    stroke="#557058" stroke-width="1.5" stroke-linecap="round" opacity="0.62" />
+              <path d="M78,94 C60,105 34,101 20,82" stroke="#557058" stroke-width="0.9" stroke-linecap="round" opacity="0.3" />
+            </svg>
+            <span class="sketch-num" id="seconds">--</span>
+            <span class="sketch-lbl">secs</span>
+          </div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
+
+        <!-- Hand-drawn curved arrow pointing to sparkle action -->
+        <div class="doodle-action-wrap">
+          <svg class="curly-arrow" viewBox="0 0 58 42" fill="none" aria-hidden="true">
+            <path d="M8,6 C20,4 28,20 20,28 C14,34 8,24 18,22 C30,20 38,30 49,30" stroke="#7c6359" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M42,24 L50,30 L42,36" stroke="#7c6359" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <button type="button" class="stamp-btn" id="sparkleBtn">
+            paint a sparkle ✦
+          </button>
         </div>
-      </div>
+        <p class="tap-hint">or tap anywhere on the paper to drop watercolor stars &amp; splatters</p>
 
-      <div class="countdown-actions">
-        <button type="button" class="btn btn-sparkle" id="sparkleBtn">
-          Send a Sparkle ✨
-        </button>
-      </div>
-
-      <div class="status-pill" id="statusPill">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="statusText">Syncing with live server time…</span>
-      </div>
-
-      <p class="server-time" id="serverTimeDisplay">Checking server clock (IST)…</p>
-    </section>
+        <p class="pencil-footer" id="clockReadout">
+          verifying real ist time &nbsp;·&nbsp; opens automatically at 12:00 am
+        </p>
+      </article>
+    </div>
   </main>
 
-  <!-- Brief Midnight Reveal Overlay -->
+  <!-- ==================== MIDNIGHT WATERCOLOR BLOOM OVERLAY ==================== -->
   <div class="reveal-overlay" id="revealOverlay" hidden aria-live="assertive">
-    <div class="reveal-inner">
-      <p class="reveal-eyebrow">1 JANUARY 2027 · 12:00 AM IST</p>
-      <h2 class="reveal-title">Welcome to 2027 ✨</h2>
+    <div class="reveal-bloom">
+      <p class="reveal-stamp">1 january 2027 · 12:00 am ist</p>
+      <h2 class="reveal-title">happy new year,<br />my favorite person ♡</h2>
     </div>
   </div>
 
-  <!-- Unlocked Celebration Mount (stays empty until midnight is verified) -->
+  <!-- ==================== VIEW 2 MOUNT (UNMOUNTED UNTIL 12:00 AM IST) ==================== -->
   <div id="celebrationMount" hidden></div>
 
   <template id="celebrationTemplate">
-    <main class="page celebration-page">
-      <header class="hero">
-        <div class="unlock-badge">UNLOCKED · 1 JANUARY 2027 · 12:00 AM IST</div>
-        <div class="year-display" aria-hidden="true">2027</div>
-        <h1 class="hero-title">Happy New Year 2027!</h1>
-        <p class="hero-subtitle">
-          The vault is open and a brand-new chapter has begun. Here’s to bold beginnings, warm moments, and everything waiting ahead.
+    <div id="celebrationView" class="journal-page unlocked-page">
+      <!-- Hand-painted pastel watercolor fireworks header -->
+      <header class="celebration-hero">
+        <div class="fireworks-art-wrap" aria-hidden="true">
+          <img class="watercolor-art art-fireworks" src="./assets/watercolor-fireworks.png" alt="" />
+        </div>
+
+        <p class="stamped-date">unlocked &nbsp;·&nbsp; 1 january 2027 &nbsp;·&nbsp; 12:00 am ist</p>
+        <h1 class="hand-title hero-hand-title">Happy New Year, 2027!</h1>
+        <svg class="ink-underline hero-underline" viewBox="0 0 420 18" fill="none" aria-hidden="true">
+          <path d="M10,12 C90,4 190,15 310,7 C355,4 388,10 412,8" stroke="#c06c7e" stroke-width="2.1" stroke-linecap="round" opacity="0.72" />
+        </svg>
+        <p class="hand-note hero-note">
+          you actually made it to midnight without peeking — proud of you.
+          here’s to our very first New Year as fiancés, way too many laughs,
+          and a whole year of me still getting butterflies over you ♡
         </p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-gold" id="launchFireworksBtn">
-            Launch Fireworks
+
+        <div class="hero-action-row">
+          <button type="button" class="stamp-btn stamp-rose" id="paintFireworksBtn">
+            paint more fireworks ✦
           </button>
         </div>
-        <p class="sky-hint">Tip: click anywhere in the night sky to launch a burst</p>
+        <p class="tap-hint">tap anywhere on the paper for a watercolor bloom</p>
       </header>
 
-      <section class="card envelope-section" aria-labelledby="surpriseHeading">
-        <h2 id="surpriseHeading" class="section-title">A Sealed Midnight Note</h2>
-        <p class="section-subtitle">Tap the golden wax seal to unfold your New Year surprise.</p>
-
-        <div class="envelope-stage">
-          <div class="envelope" id="envelope">
-            <div class="envelope-back" aria-hidden="true"></div>
-
-            <article class="letter" id="surpriseLetter" aria-hidden="true">
-              <!-- === CUSTOMIZE YOUR SURPRISE MESSAGE BELOW === -->
-              <p class="letter-eyebrow">1 January 2027 · Midnight Edition</p>
-              <h3 class="letter-greeting">Dear Friend,</h3>
-              <p class="letter-body">
-                If you are reading this, the clock has finally crossed midnight and 2027 is officially here.
-                Take a quiet breath and be proud of everything you carried, built, learned, and overcame to arrive at this moment.
-              </p>
-              <p class="letter-body">
-                May this new year bring you clear skies, unhurried mornings, fearless creativity,
-                unexpected laughter, and the kind of peace that makes every ordinary day feel worth celebrating.
-              </p>
-              <p class="letter-body">
-                Swap this message anytime in <code>index.html</code> on GitHub with your own note, memories,
-                gift reveal, or secret link — it stays tucked away behind the countdown until midnight.
-              </p>
-              <p class="letter-signature">With warmth &amp; excitement for 2027,<br /><span>Your Vault Keeper ✨</span></p>
-              <!-- === END CUSTOMIZABLE SURPRISE MESSAGE === -->
-            </article>
-
-            <div class="envelope-pocket" aria-hidden="true"></div>
-            <div class="envelope-flap" aria-hidden="true"></div>
-
-            <button
-              type="button"
-              class="wax-seal-btn"
-              id="envelopeToggle"
-              aria-expanded="false"
-              aria-controls="surpriseLetter"
-            >
-              <span class="wax-monogram" aria-hidden="true">27</span>
-              <span class="sr-only">Open Your 2027 Surprise</span>
-            </button>
-          </div>
-
-          <button
-            type="button"
-            class="btn btn-outline envelope-cta"
-            id="envelopeCtaBtn"
-            aria-expanded="false"
-            aria-controls="surpriseLetter"
-          >
-            Open Your 2027 Surprise
-          </button>
-        </div>
-      </section>
-
-      <section class="card wish-section" aria-labelledby="wishHeading">
-        <h2 id="wishHeading" class="section-title">Release a 2027 Wish</h2>
-        <p class="section-subtitle">
-          Write one hope or promise for the year ahead and send it glowing into the night sky.
-          Wishes stay saved privately in this browser.
+      <!-- Hand-Painted Keepsake Envelope Vignette + Unfolding Handmade Paper Love Letter -->
+      <section class="envelope-vignette" aria-labelledby="letterPrompt">
+        <p class="pencil-prompt" id="letterPrompt">
+          tap the wax seal to open your letter ♡
+          <svg viewBox="0 0 46 34" fill="none" aria-hidden="true">
+            <path d="M6,5 C24,6 30,18 32,29" stroke="#855a56" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M25,22 L32,30 L38,21" stroke="#855a56" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </p>
 
-        <form class="wish-form" id="wishForm" autocomplete="off">
-          <label for="wishInput" class="sr-only">Your wish for 2027</label>
-          <input
-            id="wishInput"
-            class="wish-input"
-            type="text"
-            maxlength="120"
-            placeholder="Write a wish for 2027…"
-            required
-          />
-          <button type="submit" class="btn btn-gold">Release Wish</button>
+        <button
+          type="button"
+          class="envelope-art-btn"
+          id="envelopeToggle"
+          aria-expanded="false"
+          aria-controls="letterSheet"
+        >
+          <img class="watercolor-art art-envelope" src="./assets/watercolor-envelope.png" alt="Hand-painted wax-sealed envelope tucked with pressed flowers" />
+        </button>
+
+        <div class="envelope-btn-row">
+          <button
+            type="button"
+            class="hand-link-btn"
+            id="envelopeTextBtn"
+            aria-expanded="false"
+            aria-controls="letterSheet"
+          >
+            open my letter ♡
+          </button>
+        </div>
+
+        <!-- Unfolded Handwritten Keepsake Love Letter on Handmade Botanical Cotton Paper -->
+        <article class="lined-letter" id="letterSheet" hidden>
+          <span class="washi-tape washi-letter-top washi-peach-stripe" aria-hidden="true"></span>
+          <p class="letter-date-note">1 january 2027 &nbsp;·&nbsp; written just past midnight</p>
+          <h2 class="letter-salutation">dear Jiggy,</h2>
+          <p class="letter-line">
+            okay, I know it’s kinda late to be doing a big love confession now — we’ve
+            literally been engaged for two months and the ring is already on your finger.
+            but it’s midnight on New Year’s, so just let me have my moment, okay?
+          </p>
+          <p class="letter-line">
+            I still remember the first day I saw you at your house. the whole
+            reason I even came to your hometown was just so I could meet you. and the second
+            I saw you, I kinda just knew you were the person I wanted to spend my whole life
+            with. I always had a huge crush on you — huge, like a dinosaur —
+            and somehow I always hesitated to tell you. going from sending you reels and lowkey
+            hoping you’d reply to actually getting engaged to you still feels like a rom-com dream.
+          </p>
+          <p class="letter-line">
+            so yeah, here’s me finally saying it properly: <strong>I’m crazy, ridiculously,
+            head-over-heels in love with you.</strong>
+          </p>
+          <p class="letter-line">
+            not the chill, play-it-cool kind either — the smiling-at-my-phone-like-an-idiot kind.
+            I love how your eyes light up when you’re excited about something, the way you laugh
+            when you’re trying to stay serious, and how you’re always the one quietly taking care
+            of everyone else and holding everything together — even when nobody notices how much
+            you’re carrying. I hope you always know that with me, you never have to be the strong
+            one or have it all figured out. you can just drop your guard, let me take care of you
+            for once, and breathe. somewhere along the way, you became the first person I wanna
+            tell literally everything to — the good stuff, the bad days, random 1 a.m. thoughts,
+            and obviously still way too many reels.
+          </p>
+          <p class="letter-line">
+            every good rom-com needs a New Year’s midnight confession, so this one’s mine:
+            starting 2027 engaged to you is easily the best thing that’s ever happened to me.
+            and honestly, I already have a whole list of things I wanna do with you this year —
+            random late-night food runs, spontaneous trips where we barely have a plan, trying
+            way too many new cafes, taking a hundred blurry selfies, arguing over what to watch,
+            and soaking in every bit of this crazy, exciting engaged era together. mostly, I just
+            can’t wait to make 2027 our favorite year yet — and keep being annoyingly in love
+            with you through all of it.
+          </p>
+          <p class="letter-line">
+            happy new year, Jiggy. honestly, still not over the fact that my biggest crush is stuck with me for life now.
+          </p>
+          <p class="letter-sign">always yours,<br /><span>with all my love ♡</span><br /><span>V</span></p>
+        </article>
+      </section>
+
+      <!-- Taped Scrapbook Polaroid Keepsakes -->
+      <section class="polaroid-row" aria-label="Memory Polaroid keepsakes">
+        <figure class="polaroid-card polaroid-left">
+          <span class="washi-tape washi-polaroid washi-blush-stripe" aria-hidden="true"></span>
+          <div class="polaroid-photo">
+            <img class="polaroid-img polaroid-img-jiggy" src="./assets/polaroid-jiggy.jpg" alt="Jiggy smiling with her birthday cake and pink roses" />
+          </div>
+          <figcaption class="polaroid-caption">the crush who actually said yes ♡</figcaption>
+        </figure>
+
+        <figure class="polaroid-card polaroid-right">
+          <span class="washi-tape washi-polaroid washi-sage-dot" aria-hidden="true"></span>
+          <div class="polaroid-photo">
+            <img class="polaroid-img polaroid-img-v" src="./assets/polaroid-v.jpg" alt="V smiling with the birthday cake and pink roses" />
+          </div>
+          <figcaption class="polaroid-caption">the guy still smiling like an idiot ♡</figcaption>
+        </figure>
+      </section>
+
+      <!-- Scrapbook Wish Board (pinned pastel paper scraps — shared via Google Sheet) -->
+      <section class="wish-board" aria-labelledby="wishBoardTitle">
+        <h2 class="section-hand-title" id="wishBoardTitle">pin a little wish for our 2027</h2>
+        <p class="section-hand-sub">write a wish, date idea, or tiny promise — anything you pin stays taped right here for both of us ♡</p>
+
+        <form class="sketch-wish-form" id="wishForm" autocomplete="off">
+          <div class="wish-author-row" role="group" aria-label="Sign note as">
+            <span class="wish-author-label">pinned by:</span>
+            <button type="button" class="author-chip is-selected" data-author="Jiggy" aria-pressed="true">Jiggy ♡</button>
+            <button type="button" class="author-chip" data-author="V" aria-pressed="false">V ♡</button>
+          </div>
+          <div class="wish-input-row">
+            <label for="wishInput" class="sr-only">Your wish for 2027</label>
+            <input
+              id="wishInput"
+              class="pencil-input"
+              type="text"
+              maxlength="110"
+              placeholder="a wish, cafe spot, or promise for 2027..."
+              required
+            />
+            <button type="submit" class="stamp-btn stamp-sage" id="pinWishBtn">pin note ♡</button>
+          </div>
         </form>
 
-        <div class="wish-list-wrap">
-          <div class="wish-list-header">
-            <span class="wish-count" id="wishCount">No wishes released yet</span>
-            <button type="button" class="wish-clear" id="clearWishesBtn" hidden>Clear list</button>
-          </div>
-          <ul class="wish-list" id="wishList"></ul>
+        <div class="notes-meta">
+          <span id="wishCount">3 notes pinned to our page</span>
+          <span class="sync-status" id="wishSyncStatus" aria-live="polite"></span>
         </div>
-      </section>
-    </main>
 
-    <footer class="footer">
-      <p>New Year 2027 Celebration · Opened automatically at 1 January 2027, 12:00 AM IST.</p>
-    </footer>
+        <ul class="pinned-notes-grid" id="wishList"></ul>
+      </section>
+
+      <footer class="journal-footer">
+        painted &amp; written for 1 january 2027 &nbsp;·&nbsp; 12:00 am ist ♡
+      </footer>
+    </div>
   </template>
+
+  <!-- Automatic Background Music ("Jab Mila Tu") -->
+  <audio id="bgMusic" src="./assets/jab-mila-tu.mp3" autoplay loop preload="auto" playsinline></audio>
 
   <script src="./app.js" defer></script>
 </body>
