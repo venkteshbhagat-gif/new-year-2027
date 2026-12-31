@@ -1,6 +1,8 @@
 /* Hand-Painted, Hand-Written Pinterest Art-Journal / Scrapbook — New Year 2027 */
 
 :root {
+  color-scheme: only light;
+  forced-color-adjust: none;
   --paper: #faf4e8;
   --paper-sheet: #fffcf5;
   --paper-lined: #fffaf0;
@@ -27,6 +29,8 @@
 
 html,
 body {
+  color-scheme: only light;
+  forced-color-adjust: none;
   margin: 0;
   padding: 0;
   min-height: 100%;
@@ -1030,8 +1034,8 @@ a {
   }
 
   .pencil-date {
-    font-size: 1.18rem;
-    line-height: 1.2;
+    font-size: 1.12rem;
+    line-height: 1.25;
     margin-bottom: 0.55rem;
   }
 
